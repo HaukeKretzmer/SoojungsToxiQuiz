@@ -3,13 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biochemie Testprüfung</title>
+<title>Biochemie – 50 Übungsfragen</title>
 <style>
   :root {
     --orange: #c0392b;
     --orange-light: #e67e22;
-    --grey-bg: #e5e5e5;
-    --grey-border: #cfcfcf;
     --green: #7dc855;
     --green-bg: #eafbe0;
     --red: #e05a4e;
@@ -24,341 +22,70 @@
     padding: 24px;
     color: #2b2b2b;
   }
-  .app {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  h1 {
-    font-size: 20px;
-    color: var(--orange);
-    margin: 0 0 4px 0;
-  }
-  .subtitle {
-    font-size: 13px;
-    color: #777;
-    margin-bottom: 8px;
-  }
-  .layout {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .panel {
-    border: 1.5px solid var(--orange);
-    border-radius: 6px;
-    background: #fff;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-  }
-  .navbar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    background: #fff;
-    border-bottom: 1px solid #eee;
-    flex-wrap: wrap;
-  }
+  .app { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: 20px; color: var(--orange); margin: 0 0 4px 0; }
+  .subtitle { font-size: 13px; color: #777; margin-bottom: 8px; }
+  .layout { display: flex; gap: 16px; align-items: flex-start; }
+  .panel { border: 1.5px solid var(--orange); border-radius: 6px; background: #fff; flex: 1; min-width: 0; overflow: hidden; }
+  .navbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #eee; flex-wrap: wrap; }
   .letter-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid #bbb;
-    background: #fff;
-    color: #555;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    transition: all .15s;
+    width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #bbb; background: #fff; color: #555;
+    font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all .15s;
   }
   .letter-btn:hover { border-color: var(--orange-light); }
-  .letter-btn.selected-correct {
-    background: var(--green-bg);
-    border-color: var(--green);
-    color: #2f7a1f;
-  }
-  .letter-btn.selected-wrong {
-    background: var(--red-bg);
-    border-color: var(--red);
-    color: #a12e22;
-    text-decoration: line-through;
-  }
-  .letter-btn.reveal-correct {
-    background: var(--green-bg);
-    border-color: var(--green);
-    color: #2f7a1f;
-  }
+  .letter-btn.selected-wrong { background: var(--red-bg); border-color: var(--red); color: #a12e22; text-decoration: line-through; }
+  .letter-btn.reveal-correct { background: var(--green-bg); border-color: var(--green); color: #2f7a1f; }
   .letter-btn:disabled { cursor: default; }
   .nav-arrow {
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 1.5px solid #ccc; background: #fff; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    color: #666; font-size: 14px;
+    width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #ccc; background: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #666; font-size: 14px;
   }
   .nav-arrow:disabled { opacity: .35; cursor: default; }
-  .meter {
-    margin-left: auto;
-    font-size: 11px;
-    color: #888;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .info-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 14px;
-    font-size: 12px;
-    color: #888;
-    border-bottom: 1px solid #eee;
-  }
-  .question-body {
-    padding: 20px;
-  }
-  .question-text {
-    font-size: 15px;
-    line-height: 1.5;
-    margin-bottom: 16px;
-  }
-  .diagram {
-    background: var(--panel-bg);
-    border: 1px solid #eee;
-    border-radius: 6px;
-    padding: 16px;
-    margin-bottom: 18px;
-    overflow-x: auto;
-  }
-  .formula {
-    font-family: "Cambria Math", Georgia, serif;
-    font-size: 15px;
-  }
-  .rxn-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-    min-width: 560px;
-  }
-  .rxn-arrow-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 11px;
-    color: #444;
-    min-width: 120px;
-  }
-  .rxn-arrow {
-    font-size: 22px;
-    line-height: 1;
-  }
-  .struct-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: "Cambria Math", Georgia, serif;
-    font-size: 15px;
-    line-height: 1.15;
-  }
-  .struct-col .line { white-space: nowrap; }
-  .pcircle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px; height: 18px;
-    border: 1.3px solid #333;
-    border-radius: 50%;
-    font-size: 11px;
-    margin: 0 1px;
-  }
-  .struct-label {
-    margin-top: 6px;
-    font-size: 12px;
-    color: #777;
-    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
-  }
-  .cycle-flow {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13px;
-    min-width: 480px;
-  }
-  .cycle-step {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .cycle-node {
-    background: #fff;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 4px 10px;
-    font-family: "Cambria Math", Georgia, serif;
-    white-space: nowrap;
-  }
-  .cycle-arrow {
-    color: var(--orange-light);
-    font-weight: bold;
-    min-width: 22px;
-    text-align: center;
-  }
-  .cycle-enz {
-    font-size: 12px;
-    color: #555;
-    font-weight: 600;
-  }
-  .cycle-sub {
-    font-size: 11px;
-    color: #999;
-  }
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  .meter { margin-left: auto; font-size: 11px; color: #888; display: flex; align-items: center; gap: 6px; }
+  .info-row { display: flex; justify-content: space-between; padding: 6px 14px; font-size: 12px; color: #888; border-bottom: 1px solid #eee; }
+  .question-body { padding: 20px; }
+  .question-text { font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
+  .diagram { background: var(--panel-bg); border: 1px solid #eee; border-radius: 6px; padding: 16px; margin-bottom: 18px; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
   .option {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1.5px solid #ddd;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    background: #fff;
-    transition: all .15s;
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 6px;
+    cursor: pointer; font-size: 14px; background: #fff; transition: all .15s;
   }
   .option:hover:not(.disabled) { border-color: var(--orange-light); background: #fff8f5; }
   .option.disabled { cursor: default; }
   .option .letter {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    border: 1.3px solid #999;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; color: #666;
-    flex-shrink: 0;
+    width: 22px; height: 22px; border-radius: 50%; border: 1.3px solid #999; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 700; color: #666; flex-shrink: 0;
   }
   .option.correct { background: var(--green-bg); border-color: var(--green); }
   .option.correct .letter { background: var(--green); border-color: var(--green); color: #fff; }
   .option.wrong { background: var(--red-bg); border-color: var(--red); }
   .option.wrong .letter { background: var(--red); border-color: var(--red); color: #fff; }
-  .footnote {
-    margin-top: 14px;
-    font-size: 11.5px;
-    color: #999;
-    border-top: 1px dashed #eee;
-    padding-top: 8px;
-  }
-  .comment-panel {
-    width: 380px;
-    flex-shrink: 0;
-    border: 1.5px solid #ccc;
-    border-radius: 6px;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    max-height: 640px;
-  }
-  .comment-header {
-    background: #eee;
-    padding: 10px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .5px;
-    color: #555;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .comment-body {
-    padding: 16px;
-    font-size: 13.5px;
-    line-height: 1.55;
-    overflow-y: auto;
-  }
+  .footnote { margin-top: 14px; font-size: 11.5px; color: #999; border-top: 1px dashed #eee; padding-top: 8px; }
+  .comment-panel { width: 380px; flex-shrink: 0; border: 1.5px solid #ccc; border-radius: 6px; background: #fff; display: flex; flex-direction: column; max-height: 640px; }
+  .comment-header { background: #eee; padding: 10px 14px; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #555; }
+  .comment-body { padding: 16px; font-size: 13.5px; line-height: 1.55; overflow-y: auto; }
   .comment-body p { margin: 0 0 12px 0; }
-  .comment-body .answer-line {
-    font-weight: 700;
-    color: #333;
-  }
-  .warn {
-    display: inline-block;
-    background: #fff4d6;
-    border: 1px solid #e8c766;
-    color: #7a5c00;
-    border-radius: 4px;
-    padding: 4px 8px;
-    font-size: 12px;
-    margin-bottom: 10px;
-  }
-  .placeholder-comment {
-    color: #aaa;
-    font-size: 13px;
-    font-style: italic;
-  }
-  .brand {
-    padding: 14px;
-    border-top: 1px solid #eee;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--orange);
-    font-weight: 700;
-    font-size: 15px;
-    gap: 6px;
-  }
-  .bottom-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .btn {
-    background: var(--orange);
-    color: #fff;
-    border: none;
-    padding: 9px 18px;
-    border-radius: 5px;
-    font-size: 13px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  .btn.secondary {
-    background: #fff;
-    color: var(--orange);
-    border: 1.5px solid var(--orange);
-  }
+  .comment-body .answer-line { font-weight: 700; color: #333; }
+  .warn { display: inline-block; background: #fff4d6; border: 1px solid #e8c766; color: #7a5c00; border-radius: 4px; padding: 4px 8px; font-size: 12px; margin-bottom: 10px; }
+  .placeholder-comment { color: #aaa; font-size: 13px; font-style: italic; }
+  .bottom-actions { display: flex; justify-content: space-between; align-items: center; }
+  .btn { background: var(--orange); color: #fff; border: none; padding: 9px 18px; border-radius: 5px; font-size: 13px; cursor: pointer; font-weight: 600; }
+  .btn.secondary { background: #fff; color: var(--orange); border: 1.5px solid var(--orange); }
   .btn:disabled { opacity: .4; cursor: default; }
-  .results {
-    text-align: center;
-    padding: 40px 20px;
-  }
-  .results .score {
-    font-size: 42px;
-    font-weight: 700;
-    color: var(--orange);
-    margin-bottom: 8px;
-  }
-  .results table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    font-size: 13px;
-    text-align: left;
-  }
-  .results th, .results td {
-    padding: 8px 10px;
-    border-bottom: 1px solid #eee;
-  }
+  .results { text-align: center; padding: 40px 20px; }
+  .results .score { font-size: 42px; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+  .results table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; text-align: left; }
+  .results th, .results td { padding: 8px 10px; border-bottom: 1px solid #eee; }
   .tag-ok { color: #2f7a1f; font-weight: 700; }
   .tag-bad { color: #a12e22; font-weight: 700; }
+  .jumpgrid { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; border-bottom: 1px solid #eee; }
+  .jump-item {
+    width: 28px; height: 28px; border-radius: 5px; border: 1px solid #ddd; background: #fff; font-size: 11px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; color: #888;
+  }
+  .jump-item.answered { background: #f2f2f2; border-color: #ccc; color: #555; }
+  .jump-item.current { border-color: var(--orange); color: var(--orange); font-weight: 700; }
   @media (max-width: 880px) {
     .layout { flex-direction: column; }
     .comment-panel { width: 100%; max-height: none; }
@@ -368,16 +95,17 @@
 <body>
 <div class="app">
   <div>
-    <h1>Biochemie – Testprüfung</h1>
-    <div class="subtitle">6 Fragen · Stoffwechsel (Glykolyse, Citrat-/Glyoxylatzyklus, β-Oxidation, Pentosephosphatweg)</div>
+    <h1>Biochemie – 50 Übungsfragen</h1>
+    <div class="subtitle">Eigenständige Übungsfragen (kein Original-Prüfungsmaterial) · Glykolyse, Gluconeogenese, Glykogen, Citratzyklus, Atmungskette, Pentosephosphatweg, Lipid- &amp; Cholesterinstoffwechsel, Aminosäuren/Harnstoffzyklus, Nukleotide, Enzymkinetik, Vitamine, Hormone, Molekularbiologie</div>
   </div>
 
   <div class="layout" id="quizLayout">
     <div class="panel">
       <div class="navbar" id="navbar"></div>
+      <div class="jumpgrid" id="jumpgrid"></div>
       <div class="info-row">
         <span id="examInfo">Biochemie</span>
-        <span id="questionCounter">1/6</span>
+        <span id="questionCounter">1/50</span>
       </div>
       <div class="question-body" id="questionBody"></div>
       <div style="padding: 0 20px 20px 20px;" class="bottom-actions">
@@ -386,9 +114,7 @@
       </div>
     </div>
     <div class="comment-panel">
-      <div class="comment-header">
-        <span>KOMMENTAR</span>
-      </div>
+      <div class="comment-header">KOMMENTAR</div>
       <div class="comment-body" id="commentBody">
         <div class="placeholder-comment">Wähle eine Antwort aus, um die Erklärung zu sehen.</div>
       </div>
@@ -402,230 +128,252 @@
 
 <script>
 const questions = [
-  {
-    exam: "Biochemie",
-    ref: "Herbst 2009 Frage 33 wurde ähnlich im Frühjahr 2025 gestellt.",
-    question: "An welchem biochemischen Prozess ist die folgende Reaktion beteiligt?",
-    diagramType: "rxn",
-    diagram: {
-      left: ["H₃C–C(=O)–S–CoA"],
-      leftLabel: "Acetyl-CoA",
-      enzyme: "Acetyl-CoA-Carboxylase",
-      above: "",
-      below: "ATP, CO₂ → ADP + Pᵢ",
-      right: ["HOOC–CH₂–C(=O)–S–CoA"],
-      rightLabel: "Malonyl-CoA"
-    },
-    options: [
-      "Glykolyse",
-      "Proteinbiosynthese",
-      "Fettsäurebiosynthese",
-      "Kohlenhydratbiosynthese",
-      "an keinem der genannten Prozesse"
-    ],
-    correct: 2,
-    explanation: `<p class="answer-line">Die gesuchte Antwort ist (C).</p>
-      <p>Die Reaktion zeigt, wie <b>Acetyl-CoA</b> mithilfe des Enzyms <b>Acetyl-CoA-Carboxylase</b> unter ATP-Verbrauch zu <b>Malonyl-CoA</b> umgesetzt wird (Anheften einer CO₂-Gruppe = Carboxylierung).</p>
-      <p>Das ist der erste und geschwindigkeitsbestimmende Schritt der <b>Fettsäurebiosynthese</b>. Malonyl-CoA liefert danach die Bausteine, aus denen die Fettsäurekette Stück für Stück verlängert wird.</p>
-      <p>(A), (B) und (D) lassen sich ausschließen, weil an dieser Reaktion weder Zucker noch ein Protein beteiligt sind – nur ein Acyl-CoA-Molekül und CO₂.</p>`
-  },
-  {
-    exam: "Biochemie",
-    ref: "Glyoxylatzyklus – Enzymzuordnung",
-    question: "Der Glyoxylatzyklus ist ein alternativer Stoffwechselweg zum Citratzyklus zur Assimilation von Acetat, das aus dem Fettstoffwechsel stammt, bei Pflanzen, Pilzen, Bakterien und Invertebraten (Wirbellosen). Welches Enzym ist <u>nicht</u> korrekt angegeben?",
-    diagramType: "cycle",
-    diagram: [
-      { label: "A", from: "Malat", to: "Oxalacetat", enz: "Malat-Dehydrogenase", sub: "NAD⁺ → NADH/H⁺" },
-      { label: "B", from: "Oxalacetat + Acetyl-CoA", to: "Citrat", enz: "Citrat-Synthase", sub: "– CoASH" },
-      { label: "C", from: "Citrat", to: "Isocitrat", enz: "Aconitase", sub: "" },
-      { label: "D", from: "Isocitrat", to: "Succinat + Glyoxylat", enz: "Isocitrat-Lyase (Spaltung)", sub: "" },
-      { label: "E", from: "Glyoxylat + Acetyl-CoA", to: "Malat", enz: "Malat-Synthase", sub: "– CoASH" }
-    ],
-    options: [
-      "Malatdehydrogenase",
-      "Citratsynthase",
-      "Aconitase",
-      "Isocitrathydratase",
-      "Malatsyntase"
-    ],
-    correct: 3,
-    explanation: `<div class="warn">⚠️ Abgeleitet aus der Reaktionsfolge im Diagramm – bitte sicherheitshalber mit deinem Skript/Dozenten gegenprüfen.</div>
-      <p class="answer-line">Die gesuchte Antwort ist (D).</p>
-      <p>Der Glyoxylatzyklus läuft in 5 Schritten: Oxalacetat + Acetyl-CoA → <b>Citrat</b> (Citrat-Synthase) → <b>Isocitrat</b> (Aconitase) → <b>Succinat + Glyoxylat</b> (Isocitrat-Lyase) → Glyoxylat + Acetyl-CoA → <b>Malat</b> (Malat-Synthase) → zurück zu Oxalacetat (Malat-Dehydrogenase, NAD⁺ → NADH/H⁺).</p>
-      <p>Der Schritt "Isocitrat → Succinat + Glyoxylat" ist eine <b>Lyase-Reaktion</b> (Spaltung einer C–C-Bindung) und wird vom Enzym <b>Isocitrat-Lyase</b> katalysiert – nicht von einer "Isocitrathydratase".</p>
-      <p>"Hydratase" wäre der falsche Enzymtyp: Eine Hydratase baut Wasser an eine Doppelbindung an oder entfernt es (das macht z. B. die Aconitase, die manchmal auch "Aconitat-Hydratase" heißt). Hier findet aber keine Wasseranlagerung statt, sondern eine Spaltung – daher ist die Bezeichnung "Isocitrathydratase" falsch.</p>`
-  },
-  {
-    exam: "Biochemie",
-    ref: "Frühjahr 2013 Frage 40 wurde ähnlich im Frühjahr 2025 gestellt.",
-    question: "Welche der abgebildeten phosphorylierten Verbindungen werden im Zuge der Glykolyse unter Bildung eines Energieäquivalents (ATP) umgesetzt?",
-    diagramType: "structs",
-    diagram: [
-      { num: 1, lines: ["O=C–OH", "H–C–OH", "H₂C–O–Ⓟ"], name: "3-Phosphoglycerat" },
-      { num: 2, lines: ["O=C–OH", "H–C–O–Ⓟ", "H₂C–OH"], name: "2-Phosphoglycerat" },
-      { num: 3, lines: ["O=C–H", "H–C–OH", "H₂C–O–Ⓟ"], name: "Glycerinaldehyd-3-phosphat" },
-      { num: 4, lines: ["O=C–OH", "C–O–Ⓟ", "‖CH₂"], name: "Phosphoenolpyruvat (PEP)" },
-      { num: 5, lines: ["O=C–O–Ⓟ", "H–C–OH", "H₂C–O–Ⓟ"], name: "1,3-Bisphosphoglycerat" }
-    ],
-    options: [
-      "nur 1",
-      "nur 4 und 5",
-      "nur 1, 3 und 4",
-      "nur 1, 2, 3 und 5",
-      "1 bis 5 (alle)"
-    ],
-    correct: 1,
-    explanation: `<p class="answer-line">Die gesuchte Antwort ist (B).</p>
-      <p>ATP entsteht in der Glykolyse nur an zwei Stellen durch <b>Substratkettenphosphorylierung</b> (die Phosphatgruppe wird direkt vom Substrat auf ADP übertragen):</p>
-      <p>1. <b>1,3-Bisphosphoglycerat (5)</b> → 3-Phosphoglycerat (1), katalysiert durch die Phosphoglyceratkinase.<br>
-      2. <b>Phosphoenolpyruvat (4)</b> → Pyruvat, katalysiert durch die Pyruvatkinase.</p>
-      <p>Verbindung (1) ist also das <i>Produkt</i> der ersten ATP-Bildung, nicht der Reaktionspartner, der selbst ATP freisetzt. (2) und (3) sind Zwischenprodukte ohne direkte ATP-Bildung. Deshalb sind nur (4) und (5) die richtigen Antworten.</p>`
-  },
-  {
-    exam: "Biochemie",
-    ref: "Frühjahr 2020 Frage 38 wurde ähnlich im Frühjahr 2025 gestellt.",
-    question: "Welche der genannten Verbindungen ist <u>kein</u> Cofaktor bei der oxidativen Decarboxylierung von Pyruvat?",
-    diagramType: null,
-    options: [
-      "Biotin",
-      "Liponamid",
-      "Coenzym A",
-      "Flavin-Adenin-Dinucleotid (FAD)",
-      "Nicotinamid-Adenin-Dinucleotid (NAD⁺)"
-    ],
-    correct: 0,
-    explanation: `<p class="answer-line">Die gesuchte Antwort ist (A).</p>
-      <p>Die oxidative Decarboxylierung von Pyruvat findet am Pyruvat-Dehydrogenase-Komplex statt und verbindet die Glykolyse mit dem Citratzyklus.</p>
-      <p>Zunächst wird das Pyruvat gebunden und decarboxyliert, wobei Thiamindiphosphat (auch: Thiaminpyrophosphat, TPP) als prosthetische Gruppe fungiert und Kohlendioxid frei wird.</p>
-      <p>Der an TPP gebundene Hydroxyethyl-Rest wird zum Acetyl-Rest oxidiert, welcher dann zusammen mit den Reduktionsäquivalenten auf Liponsäure übertragen wird, sodass Acetyl-Liponamid (B) entsteht.</p>
-      <p>Ein weiteres Enzym überträgt den Acetyl-Rest auf CoA (C), und ein drittes Enzym reoxidiert das entstandene Dihydroliponamid.</p>
-      <p>Die Elektronen werden vom enzymgebundenen FAD (D) aufgenommen und dann unter Bildung von NADH+H⁺ auf NAD⁺ (E) übertragen.</p>
-      <p><b>Anmerkung:</b> Biotin (A) dient als Coenzym bei der Carboxylierung von Pyruvat in der Gluconeogenese durch das Enzym Pyruvat-Carboxylase. Es ist das Coenzym der Carboxylasen und überträgt Kohlendioxid in Form einer Carboxygruppe unter ATP-Verbrauch auf andere Moleküle, sodass ein C-Atom eingefügt wird.</p>`
-  },
-  {
-    exam: "Biochemie",
-    ref: "Frühjahr 2023 Frage 34 wurde ähnlich im Frühjahr 2025 gestellt.",
-    question: "Welche Aussage zum Hexosemonophosphatweg (Pentosephosphatzyklus) trifft <u>nicht</u> zu? Im oxidativen Teil dieses Stoffwechselweges bzw. -zyklus...",
-    diagramType: null,
-    options: [
-      "wird Glucose-6-phosphat umgesetzt zu Ribulose-5-phosphat + CO₂",
-      "entstehen Reduktionsäquivalente in Form von [NADPH + H⁺]",
-      "entstehen C₅-Zucker, die durch Transketolase- und Transaldolase-Reaktionen wieder zu C₆-Zuckern umgesetzt werden können",
-      "entstehen reduzierte Cosubstrate, die unmittelbar in der mitochondrialen Atmungskette zur ATP-Gewinnung genutzt werden",
-      "entstehen C₅-Zucker, die für die Synthese von Nucleosiden genutzt werden können"
-    ],
-    correct: 3,
-    explanation: `<p class="answer-line">Die gesuchte Antwort ist (D).</p>
-      <p>Der Hexosemonophosphatweg, oder auch Pentosephosphatweg, stellt einen Nebenweg der Glykolyse dar und dient der Erzeugung von NADPH+H⁺ für Reduktionsvorgänge, z. B. für NADPH-abhängige Biosynthesen wie bei Fettsäuren oder Cholesterin, und der Produktion von Ribose-5-phosphat, welches unter anderem für die Synthese von Nucleotiden und Nucleinsäuren benötigt wird (E). Je nachdem, ob gerade Ribose oder NADPH+H⁺ benötigt wird, kann er in verschiedenen Varianten ablaufen.</p>
-      <p>Der Hexosemonophosphatweg beginnt mit der ATP-abhängigen Phosphorylierung von α-D-Glucose. Im oxidativen Teil wird, über einen intramolekularen Ester, 6-Phosphogluconat zu Ribulose-5-phosphat (Pentose) oxidiert und decarboxyliert, wobei NADPH+H⁺ (B) und Kohlendioxid frei werden (A).</p>
-      <p>Im nicht-oxidativen Teil wird Ribulose-5-phosphat durch eine Transaldolase, eine Transketolase und Isomerisierung mit einem C-3-Körper (GAP) über verschiedene C4-, C5-, C6- und C7-Zucker (darunter auch Xylulose-5-phosphat) zu D-Fructose-6-phosphat (C) und GAP (Glycerinaldehyd-3-phosphat) umgewandelt.</p>
-      <p>Das hier entstehende Coenzym (NADPH+H⁺) wird in reduktiven Biosynthesen verwendet (z. B. Fettsäurebiosynthese). NADPH kommt nur im anabolen Stoffwechsel vor. Der Citratzyklus und die Atmungskette gehören hingegen zu den katabolen Prozessen, und hier kommt NADH vor. Deshalb trifft (D) nicht zu.</p>`
-  },
-  {
-    exam: "Biochemie",
-    ref: "β-Oxidation",
-    question: "Welche Aussagen zur β-Oxidation einer geradzahligen gesättigten Fettsäure, die bereits aktiviert als Acyl-CoA vorliegt, treffen zu? In jeder Reaktionsfolge, die zur Kettenverkürzung führt,",
-    diagramType: "list",
-    diagram: [
-      "1. finden zwei Reaktionen statt, durch die je ein Reduktionsäquivalent entsteht",
-      "2. werden zwei Moleküle NAD⁺ reduziert",
-      "3. wird ein Molekül FAD reduziert",
-      "4. wird ein Molekül freies Coenzym A (HS-CoA) benötigt",
-      "5. wird ein Molekül Acetyl-CoA gebildet, in der letzten Reaktionsfolge jedoch werden zwei Moleküle Acetyl-CoA gebildet"
-    ],
-    options: [
-      "nur 1 und 2",
-      "nur 3 und 5",
-      "nur 1, 3, 4 und 5",
-      "nur 2, 3, 4 und 5",
-      "1 bis 5 (alle)"
-    ],
-    correct: 2,
-    explanation: `<p class="answer-line">Die gesuchte Antwort ist (C).</p>
-      <p>Ein Durchlauf der β-Oxidation besteht aus 4 Reaktionsschritten:</p>
-      <p>1. <b>Acyl-CoA-Dehydrogenase</b>: FAD → FADH₂ (ein Reduktionsäquivalent)<br>
-      2. <b>Enoyl-CoA-Hydratase</b>: Wasseranlagerung (keine Redoxreaktion)<br>
-      3. <b>3-Hydroxyacyl-CoA-Dehydrogenase</b>: NAD⁺ → NADH+H⁺ (ein weiteres Reduktionsäquivalent)<br>
-      4. <b>Thiolase</b>: Spaltung durch freies Coenzym A → Acetyl-CoA + verkürztes Acyl-CoA</p>
-      <p>Aussage 1 stimmt: Es entstehen zwei Reduktionsäquivalente, aber jeweils eines pro Reaktion (ein FADH₂, ein NADH+H⁺) – nicht zwei NAD⁺-gebundene wie in Aussage 2 behauptet. Aussage 2 ist daher falsch.</p>
-      <p>Aussage 3 stimmt (ein FAD wird reduziert), Aussage 4 stimmt (die Thiolase-Spaltung braucht freies CoA-SH).</p>
-      <p>Aussage 5 stimmt: Jeder Durchlauf liefert ein Acetyl-CoA – außer dem letzten Durchlauf, bei dem der verbleibende 4-C-Rest direkt in zwei Acetyl-CoA gespalten wird.</p>
-      <p>Richtig sind also 1, 3, 4 und 5 → Antwort (C).</p>`
-  }
+// ===== Glykolyse =====
+{ ref:"Glykolyse", question:"Welches Enzym katalysiert den irreversiblen, geschwindigkeitsbestimmenden Schritt der Glykolyse, bei dem Fructose-6-phosphat zu Fructose-1,6-bisphosphat umgesetzt wird?",
+  options:["Hexokinase","Phosphofructokinase-1 (PFK-1)","Pyruvatkinase","Aldolase","Triosephosphat-Isomerase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die PFK-1 überträgt eine Phosphatgruppe von ATP auf Fructose-6-phosphat und bildet Fructose-1,6-bisphosphat. Diese Reaktion ist irreversibel und stark reguliert – sie gilt als das eigentliche "Schrittmacher-Enzym" der Glykolyse.</p><p>Die PFK-1 wird durch ATP und Citrat gehemmt (Zeichen für "genug Energie vorhanden") und durch AMP sowie Fructose-2,6-bisphosphat aktiviert (Zeichen für Energiebedarf).</p>` },
+
+{ ref:"Glykolyse", question:"Welche Aussage zur Hexokinase trifft zu?",
+  options:["Sie hat eine niedrigere Substrataffinität (höheren Km) als die Glucokinase der Leber","Sie wird durch ihr eigenes Produkt Glucose-6-phosphat gehemmt","Sie kommt ausschließlich in der Leber vor","Sie katalysiert einen reversiblen Reaktionsschritt","Sie benötigt Biotin als Coenzym"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die Hexokinase kommt in fast allen Geweben vor (ubiquitär) und hat einen niedrigen Km-Wert, das heißt eine hohe Affinität zu Glucose – schon bei niedrigen Blutzuckerspiegeln arbeitet sie effizient.</p><p>Sie wird durch ihr eigenes Produkt Glucose-6-phosphat gehemmt (Produkthemmung/negative Rückkopplung). Das unterscheidet sie von der Glucokinase (v. a. Leber, Pankreas-β-Zellen), die einen hohen Km hat und nicht durch G6P gehemmt wird.</p><p>Die Reaktion ist irreversibel (ATP-Verbrauch), Biotin wird hier nicht benötigt.</p>` },
+
+{ ref:"Glykolyse", question:"Wie viele ATP-Moleküle werden bei der vollständigen Glykolyse (1 Glucose → 2 Pyruvat) netto gebildet?",
+  options:["0","2","4","6","8"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Es werden 2 ATP verbraucht (Hexokinase-Schritt und PFK-1-Schritt) und 4 ATP gebildet (jeweils 2× durch Phosphoglyceratkinase und 2× durch Pyruvatkinase, da aus 1 Glucose 2 Triosephosphate entstehen).</p><p>Netto bleiben also 4 − 2 = 2 ATP übrig. Zusätzlich entstehen 2 NADH, die über die Atmungskette weitere ATP liefern können.</p>` },
+
+{ ref:"Glykolyse", question:"Welches Enzym der Glykolyse wird durch Fructose-2,6-bisphosphat allosterisch aktiviert?",
+  options:["Hexokinase","Phosphofructokinase-1","Pyruvatkinase","Phosphoglyceratkinase","Enolase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Fructose-2,6-bisphosphat (F2,6BP) ist der stärkste bekannte allosterische Aktivator der PFK-1. Es wird von einem bifunktionellen Enzym (PFK-2/Fructose-2,6-Bisphosphatase) gebildet bzw. abgebaut, dessen Aktivität hormonell (Insulin vs. Glucagon) gesteuert wird.</p><p>So wird die Glykolyse bei hohem Insulinspiegel (z. B. nach einer Mahlzeit) angekurbelt und bei hohem Glucagonspiegel (Fasten) gedrosselt.</p>` },
+
+{ ref:"Glykolyse", question:"Welche Aussage zur anaeroben Glykolyse (Milchsäuregärung) trifft zu?",
+  options:["Pyruvat wird zu Lactat reduziert, wobei NADH zu NAD⁺ reoxidiert wird","Dabei entsteht zusätzliches ATP im Vergleich zur aeroben Glykolyse","Die Lactatdehydrogenase benötigt FAD als Cofaktor","Der Vorgang findet ausschließlich in der Leber statt","Pyruvat wird decarboxyliert, wobei CO₂ freigesetzt wird"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>Bei Sauerstoffmangel (z. B. stark arbeitender Muskel, Erythrozyten ohne Mitochondrien) wird Pyruvat durch die Lactatdehydrogenase (LDH) zu Lactat reduziert. Dabei wird NADH+H⁺ zu NAD⁺ reoxidiert.</p><p>Das ist wichtig, damit die Glykolyse weiterlaufen kann: Der Schritt der Glycerinaldehyd-3-phosphat-Dehydrogenase benötigt ständig NAD⁺ als Elektronenakzeptor.</p><p>Die LDH nutzt NAD⁺/NADH, nicht FAD. Es entsteht kein zusätzliches ATP, und es wird kein CO₂ freigesetzt (das passiert erst bei der oxidativen Decarboxylierung von Pyruvat zu Acetyl-CoA).</p>` },
+
+// ===== Gluconeogenese =====
+{ ref:"Gluconeogenese", question:"Welche zwei Enzyme umgehen gemeinsam die irreversible Pyruvatkinase-Reaktion der Glykolyse in der Gluconeogenese?",
+  options:["Pyruvat-Decarboxylase und Aldolase","Pyruvat-Carboxylase und PEP-Carboxykinase","Phosphofructokinase-2 und Fructose-1,6-Bisphosphatase","Glucose-6-Phosphatase und Hexokinase","Lactatdehydrogenase und Malat-Dehydrogenase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Pyruvat wird zunächst durch die (Biotin-abhängige) Pyruvat-Carboxylase in den Mitochondrien zu Oxalacetat carboxyliert. Anschließend wandelt die PEP-Carboxykinase (unter GTP-Verbrauch) Oxalacetat zu Phosphoenolpyruvat um.</p><p>Auf diese Weise wird die stark exergone, irreversible Pyruvatkinase-Reaktion der Glykolyse "umgangen" – ein typisches Prinzip an allen drei irreversiblen Schritten der Glykolyse.</p>` },
+
+{ ref:"Gluconeogenese", question:"Welche Organe betreiben in relevantem Ausmaß Gluconeogenese und können freie Glucose ins Blut abgeben?",
+  options:["Herzmuskel und Skelettmuskel","Leber und Niere","Gehirn","Fettgewebe","Erythrozyten"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Leber (Hauptort) und Nierenrinde besitzen das Enzym Glucose-6-Phosphatase, das Glucose-6-phosphat zu freier Glucose hydrolysiert – nur freie Glucose kann die Zellmembran über GLUT-Transporter verlassen.</p><p>Muskel und Gehirn besitzen dieses Enzym nicht: Sie können zwar (Muskel) Glykogen abbauen oder (beide) Glucose verbrauchen, aber keine Glucose ins Blut abgeben.</p>` },
+
+{ ref:"Gluconeogenese/Glykogen", question:"Welches Enzym fehlt im Skelettmuskel, sodass aus dem dortigen Glykogenabbau keine freie Glucose ins Blut abgegeben werden kann?",
+  options:["Glykogen-Phosphorylase","Phosphoglucomutase","Glucose-6-Phosphatase","Debranching-Enzym","Glykogen-Synthase"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Der Muskel kann Glykogen zwar zu Glucose-6-phosphat abbauen (Phosphorylase, Phosphoglucomutase, Debranching-Enzym sind vorhanden), doch ohne Glucose-6-Phosphatase bleibt das Molekül in der Zelle "gefangen" (die Membran ist für phosphorylierte Zucker nicht durchlässig).</p><p>Der Muskel nutzt seine Glykogenreserven deshalb ausschließlich für den Eigenbedarf, nicht zur Aufrechterhaltung des Blutzuckerspiegels.</p>` },
+
+// ===== Glykogenstoffwechsel =====
+{ ref:"Glykogenstoffwechsel", question:"Welches Hormon aktiviert den Glykogenabbau in der Leber über eine cAMP-vermittelte Signalkaskade?",
+  options:["Insulin","Glucagon","Somatostatin","Aldosteron","Calcitonin"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Glucagon bindet an einen Gs-Protein-gekoppelten Rezeptor, was die Adenylatcyclase aktiviert und den cAMP-Spiegel erhöht. cAMP aktiviert die Proteinkinase A (PKA), die wiederum die Glykogen-Phosphorylase-Kinase aktiviert.</p><p>Diese phosphoryliert und aktiviert die Glykogen-Phosphorylase, sodass Glykogen abgebaut wird. Gleichzeitig hemmt PKA die Glykogen-Synthase – Abbau und Aufbau werden also gegenläufig gesteuert.</p>` },
+
+{ ref:"Glykogenstoffwechsel", question:"Welches Enzym spaltet die α-1,4-glykosidischen Bindungen im Glykogen unter Freisetzung von Glucose-1-phosphat?",
+  options:["Glykogen-Synthase","Glykogen-Phosphorylase","α-Amylase","α-1,6-Glucosidase (Debranching-Enzym)","Hexokinase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die Glykogen-Phosphorylase spaltet Glucosereste durch <b>Phosphorolyse</b> (nicht Hydrolyse) ab: Statt Wasser wird anorganisches Phosphat verwendet, wodurch direkt Glucose-1-phosphat entsteht.</p><p>Das ist energetisch günstig, weil keine zusätzliche ATP-abhängige Phosphorylierung mehr nötig ist, um die freigesetzte Glucose in die Glykolyse einzuschleusen (nach Umwandlung in Glucose-6-phosphat durch die Phosphoglucomutase).</p>` },
+
+{ ref:"Glykogenstoffwechsel", question:"Welche Aussage zur Glykogen-Synthase trifft nicht zu?",
+  options:["Sie überträgt Glucose von UDP-Glucose auf die wachsende Glykogenkette","Sie wird durch Insulin (über Dephosphorylierung) aktiviert","Sie ist im dephosphorylierten Zustand aktiv","Sie katalysiert die Bildung der α-1,6-Verzweigungen im Glykogen","Sie ist das geschwindigkeitsbestimmende Enzym der Glykogensynthese"], correct:3,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (D).</p><p>Die Glykogen-Synthase knüpft ausschließlich α-1,4-glykosidische Bindungen, indem sie Glucose von UDP-Glucose auf das nichtreduzierende Ende der Kette überträgt. Sie ist – anders als die Phosphorylase – im dephosphorylierten Zustand aktiv und wird durch Insulin über die Proteinphosphatase 1 aktiviert.</p><p>Die α-1,6-Verzweigungen werden dagegen von einem eigenen Enzym erzeugt, dem "Branching-Enzym" (Amylo-(1,4→1,6)-Transglucosidase), nicht von der Glykogen-Synthase selbst.</p>` },
+
+// ===== Citratzyklus =====
+{ ref:"Citratzyklus", question:"Welches Enzym des Citratzyklus wird durch NADH und ATP gehemmt und stellt einen zentralen Kontrollpunkt dar?",
+  options:["Citrat-Synthase","Isocitrat-Dehydrogenase","Aconitase","Fumarase","Malat-Dehydrogenase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die Isocitrat-Dehydrogenase (Isocitrat → α-Ketoglutarat, NAD⁺ → NADH) ist neben der Citrat-Synthase und dem α-Ketoglutarat-Dehydrogenase-Komplex einer der zentralen Kontrollpunkte des Citratzyklus.</p><p>Sie wird allosterisch durch ADP und Ca²⁺ aktiviert (Zeichen für Energiebedarf) und durch ATP und NADH gehemmt (Zeichen für ausreichende Energieversorgung).</p>` },
+
+{ ref:"Citratzyklus", question:"An welcher Stelle des Citratzyklus entsteht GTP (bzw. ATP) durch Substratkettenphosphorylierung?",
+  options:["Citrat-Synthase","α-Ketoglutarat-Dehydrogenase-Komplex","Succinyl-CoA-Synthetase","Succinat-Dehydrogenase","Fumarase"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Die Succinyl-CoA-Synthetase spaltet die energiereiche Thioesterbindung von Succinyl-CoA und koppelt diese Energie direkt an die Bildung von GTP (in manchen Isoformen ATP) aus GDP/ADP und Phosphat.</p><p>Das ist die einzige Substratkettenphosphorylierung im gesamten Citratzyklus – alle anderen ATP-Äquivalente entstehen erst später über die Atmungskette aus den gebildeten NADH und FADH₂.</p>` },
+
+{ ref:"Citratzyklus", question:"Welches Enzym des Citratzyklus ist zugleich Bestandteil der Atmungskette (Komplex II)?",
+  options:["Citrat-Synthase","Isocitrat-Dehydrogenase","Succinat-Dehydrogenase","Malat-Dehydrogenase","Aconitase"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Die Succinat-Dehydrogenase (Succinat → Fumarat, FAD → FADH₂) ist als einziges Enzym des Citratzyklus fest in die innere Mitochondrienmembran eingebaut und entspricht gleichzeitig Komplex II der Atmungskette.</p><p>Alle anderen Enzyme des Citratzyklus liegen frei in der Mitochondrienmatrix vor.</p>` },
+
+{ ref:"Citratzyklus", question:"Wie viele NADH, FADH₂ und GTP entstehen pro Durchlauf des Citratzyklus (ausgehend von einem Acetyl-CoA)?",
+  options:["3 NADH, 1 FADH₂, 1 GTP","2 NADH, 2 FADH₂, 1 GTP","4 NADH, 1 FADH₂, kein GTP","3 NADH, 2 FADH₂, 2 GTP","1 NADH, 1 FADH₂, 1 GTP"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>Pro Umlauf entstehen: 3× NADH (Isocitrat-Dehydrogenase, α-Ketoglutarat-Dehydrogenase-Komplex, Malat-Dehydrogenase), 1× FADH₂ (Succinat-Dehydrogenase) und 1× GTP (Succinyl-CoA-Synthetase), außerdem 2× CO₂.</p><p>Da pro Glucose-Molekül zwei Acetyl-CoA in den Citratzyklus eingespeist werden, verdoppeln sich diese Werte im Gesamtstoffwechsel der Glucoseoxidation.</p>` },
+
+// ===== Atmungskette =====
+{ ref:"Atmungskette", question:"Welcher Komplex der Atmungskette wird auch als „NADH-Ubichinon-Oxidoreduktase“ bezeichnet?",
+  options:["Komplex I","Komplex II","Komplex III","Komplex IV","ATP-Synthase (Komplex V)"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>Komplex I (NADH-Dehydrogenase, NADH-Ubichinon-Oxidoreduktase) überträgt Elektronen von NADH auf Ubichinon (Coenzym Q) und pumpt dabei Protonen aus der Matrix in den Intermembranraum.</p><p>Er ist der größte Komplex der Atmungskette und der Haupteintrittspunkt für Elektronen aus NADH.</p>` },
+
+{ ref:"Atmungskette", question:"Welches Enzym der Atmungskette überträgt Elektronen letztlich auf molekularen Sauerstoff und reduziert ihn zu Wasser?",
+  options:["Komplex I","Komplex II","Komplex III (Cytochrom-c-Reduktase)","Komplex IV (Cytochrom-c-Oxidase)","Cytochrom c (freier Elektronencarrier)"], correct:3,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (D).</p><p>Komplex IV (Cytochrom-c-Oxidase) ist der letzte Schritt der Elektronentransportkette: Er nimmt Elektronen von Cytochrom c auf und überträgt sie – unter Beteiligung von Häm-a-, Häm-a₃- und Kupferzentren – auf O₂, das zu H₂O reduziert wird.</p><p>Dabei werden zusätzlich Protonen in den Intermembranraum gepumpt, was zum Protonengradienten beiträgt.</p>` },
+
+{ ref:"Atmungskette", question:"Welche Aussage zum chemiosmotischen Mechanismus (Peter Mitchell) trifft zu?",
+  options:["Der Protonengradient über die innere Mitochondrienmembran treibt die ATP-Synthese an","Die ATP-Synthase pumpt Protonen unter ATP-Verbrauch aus der Matrix","Entkoppler wie 2,4-Dinitrophenol erhöhen die ATP-Ausbeute","Der pH-Wert in der mitochondrialen Matrix ist niedriger als im Intermembranraum","Der Protonengradient entsteht durch aktiven Transport der ATP-Synthase selbst"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>Der Elektronentransport durch Komplex I, III und IV pumpt Protonen aus der Matrix in den Intermembranraum. Dadurch entsteht ein elektrochemischer Gradient ("protonenmotorische Kraft"), der die Protonen durch die ATP-Synthase zurück in die Matrix treibt – dabei wird ATP aus ADP und Pᵢ gebildet.</p><p>Entkoppler wie 2,4-Dinitrophenol machen die innere Membran für Protonen durchlässig. Der Gradient bricht zusammen, die Energie wird als Wärme statt als ATP frei – die ATP-Ausbeute sinkt also, statt zu steigen. Der pH im Intermembranraum ist niedriger (mehr H⁺), nicht in der Matrix.</p>` },
+
+{ ref:"Atmungskette", question:"Wie viele ATP werden nach dem heute gebräuchlichen P/O-Verhältnis bei vollständiger Oxidation von einem NADH bzw. einem FADH₂ über die Atmungskette ungefähr gebildet?",
+  options:["1 ATP (NADH) / 1 ATP (FADH₂)","2,5 ATP (NADH) / 1,5 ATP (FADH₂)","3 ATP (NADH) / 2 ATP (FADH₂)","2 ATP (NADH) / 2 ATP (FADH₂)","1,5 ATP (NADH) / 2,5 ATP (FADH₂)"], correct:1,
+  explanation:`<div class="warn">⚠️ Ältere Lehrbücher/Skripte rechnen teils mit den gerundeten Werten 3 (NADH) und 2 (FADH₂) statt 2,5/1,5 – bitte prüfen, welche Konvention in deinem Skript verwendet wird.</div><p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Nach modernen, genaueren Messungen liefert NADH über Komplex I, III und IV etwa 2,5 ATP, während FADH₂ (eingespeist über Komplex II bzw. andere Flavoproteine) nur etwa 1,5 ATP liefert, weil Komplex I "übersprungen" wird und dadurch weniger Protonen gepumpt werden.</p><p>Die älteren, ganzzahligen Werte (3 bzw. 2) stammen aus einer vereinfachten, historischen Rechnung und werden in manchen Kursen aus didaktischen Gründen noch verwendet.</p>` },
+
+// ===== Pentosephosphatweg =====
+{ ref:"Pentosephosphatweg", question:"In welchen Geweben ist die Aktivität des Pentosephosphatwegs besonders hoch?",
+  options:["Skelettmuskulatur","Herzmuskel","Leber, Nebennierenrinde, Fettgewebe und Erythrozyten","Knochengewebe","Sehnen und Bänder"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Der Pentosephosphatweg liefert NADPH, das für reduktive Biosynthesen (z. B. Fettsäure- und Steroidsynthese in Leber, Fettgewebe und Nebennierenrinde) sowie zum Schutz vor oxidativem Stress benötigt wird.</p><p>In Erythrozyten ist NADPH essenziell, um Glutathion in seiner reduzierten (schützenden) Form zu halten – deshalb ist in diesen Geweben die Aktivität des Pentosephosphatwegs besonders hoch.</p>` },
+
+{ ref:"Pentosephosphatweg", question:"Welches Enzym ist bei Glucose-6-Phosphat-Dehydrogenase-Mangel (Favismus) betroffen und kann zu hämolytischer Anämie führen?",
+  options:["Transketolase","Transaldolase","Glucose-6-Phosphat-Dehydrogenase","6-Phosphogluconat-Dehydrogenase","Glucose-6-Phosphat-Isomerase"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Die Glucose-6-Phosphat-Dehydrogenase (G6PD) katalysiert den ersten und geschwindigkeitsbestimmenden Schritt des oxidativen Pentosephosphatwegs (Glucose-6-phosphat → 6-Phosphogluconolacton, NADP⁺ → NADPH).</p><p>Bei einem Mangel (X-chromosomal vererbt) steht weniger NADPH zur Verfügung, wodurch Erythrozyten anfälliger für oxidativen Stress werden – z. B. durch bestimmte Medikamente oder Favabohnen – und es zu einer hämolytischen Krise kommen kann.</p>` },
+
+// ===== Fettsäuresynthese =====
+{ ref:"Fettsäuresynthese", question:"Wo findet die Fettsäuresynthese in der Zelle hauptsächlich statt?",
+  options:["Mitochondrienmatrix","Zytosol","Zellkern","Peroxisomen","ausschließlich im endoplasmatischen Retikulum"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die Fettsäuresynthese wird von der Fettsäure-Synthase katalysiert, einem großen Multienzymkomplex, der im Zytosol lokalisiert ist.</p><p>Das ist ein wichtiger Unterschied zur β-Oxidation (Fettsäureabbau), die in der Mitochondrienmatrix stattfindet – Auf- und Abbau sind so räumlich getrennt und können unabhängig reguliert werden.</p>` },
+
+{ ref:"Fettsäuresynthese", question:"Welches Coenzym liefert die Reduktionsäquivalente für die Fettsäuresynthese?",
+  options:["NADH","FADH₂","NADPH","FMN","Ubichinon"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Anabole, reduktive Biosynthesen wie die Fettsäure- und Cholesterinsynthese benötigen NADPH als Elektronendonor (u. a. aus dem Pentosephosphatweg und dem Malatenzym gewonnen).</p><p>Katabole Prozesse wie Glykolyse, Citratzyklus und β-Oxidation produzieren dagegen NADH bzw. FADH₂ zur Energiegewinnung über die Atmungskette – NADPH und NADH werden im Stoffwechsel bewusst getrennt gehalten.</p>` },
+
+{ ref:"Fettsäuresynthese", question:"Wie gelangt Acetyl-CoA aus dem Mitochondrium ins Zytosol, um dort für die Fettsäuresynthese zur Verfügung zu stehen?",
+  options:["Durch direkten Transport über einen Acetyl-CoA-Carrier","Als Citrat über den Citrat-Shuttle","Als freies Acetat durch einfache Diffusion","Über den Carnitin-Shuttle","Acetyl-CoA durchdringt die Membran frei"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Acetyl-CoA selbst kann die innere Mitochondrienmembran nicht passieren. Stattdessen wird es im Citratzyklus mit Oxalacetat zu Citrat kondensiert (Citrat-Synthase), das über einen Carrier ins Zytosol transportiert wird.</p><p>Dort spaltet die ATP-Citrat-Lyase das Citrat wieder in Acetyl-CoA und Oxalacetat – diesen Weg nennt man Citrat-Shuttle. Der Carnitin-Shuttle (D) transportiert dagegen Fettsäuren in die entgegengesetzte Richtung, nämlich ins Mitochondrium zur β-Oxidation.</p>` },
+
+// ===== β-Oxidation / Ketonkörper =====
+{ ref:"β-Oxidation", question:"Welches Enzym überträgt am Ort des Fettsäuretransports die Acylgruppe von Acyl-CoA auf Carnitin, um langkettige Fettsäuren ins Mitochondrium zu schleusen?",
+  options:["Carnitin-Palmitoyltransferase I (CPT1)","Carnitin-Palmitoyltransferase II (CPT2)","Acyl-CoA-Synthetase","Thiolase","Enoyl-CoA-Hydratase"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>CPT1 sitzt an der äußeren Mitochondrienmembran und überträgt die Acylgruppe von Acyl-CoA auf Carnitin, wodurch Acylcarnitin entsteht. Dieses wird über eine Translokase durch die innere Membran geschleust.</p><p>Im Matrixraum überträgt CPT2 die Acylgruppe wieder zurück auf Coenzym A, sodass Acyl-CoA für die β-Oxidation zur Verfügung steht. CPT1 ist zudem das geschwindigkeitsbestimmende, durch Malonyl-CoA gehemmte Enzym des gesamten Fettsäureabbaus.</p>` },
+
+{ ref:"β-Oxidation/Ketonkörper", question:"Wo entstehen Ketonkörper (Acetacetat, β-Hydroxybutyrat, Aceton) hauptsächlich?",
+  options:["Skelettmuskulatur","Leber (Mitochondrien der Hepatozyten)","Niere","Gehirn","Fettgewebe"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Bei erhöhter β-Oxidation (z. B. beim Fasten oder bei Diabetes mellitus) fällt in der Leber mehr Acetyl-CoA an, als der Citratzyklus verarbeiten kann. Aus diesem Überschuss bildet die Leber Ketonkörper.</p><p>Die Leber selbst kann Ketonkörper aber kaum verwerten, da ihr das nötige Enzym (Succinyl-CoA:3-Ketosäure-CoA-Transferase, "Thiophorase") fehlt. Sie exportiert die Ketonkörper daher zu peripheren Geweben (z. B. Muskel, im Hungerzustand auch Gehirn) zur Energiegewinnung.</p>` },
+
+{ ref:"β-Oxidation", question:"Welches Enzym katalysiert den ersten Schritt jedes Durchlaufs der β-Oxidation?",
+  options:["Thiolase","Enoyl-CoA-Hydratase","Acyl-CoA-Dehydrogenase","3-Hydroxyacyl-CoA-Dehydrogenase","Carnitin-Palmitoyltransferase I"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Die Acyl-CoA-Dehydrogenase führt im ersten Schritt jedes β-Oxidations-Zyklus eine Doppelbindung zwischen C2 und C3 ein (FAD → FADH₂). Danach folgen Wasseranlagerung (Enoyl-CoA-Hydratase), Oxidation (3-Hydroxyacyl-CoA-Dehydrogenase, NAD⁺ → NADH) und schließlich die Thiolase-Spaltung, bei der Acetyl-CoA freigesetzt wird.</p><p>CPT1 (E) ist zwar geschwindigkeitsbestimmend für den gesamten Fettsäureabbau, gehört aber zum vorgeschalteten Transport und nicht zu den vier eigentlichen β-Oxidations-Schritten.</p>` },
+
+// ===== Cholesterin / Lipoproteine =====
+{ ref:"Cholesterinstoffwechsel", question:"Welches Enzym ist das geschwindigkeitsbestimmende und pharmakologisch wichtigste Zielenzym der Cholesterinbiosynthese (Angriffspunkt der Statine)?",
+  options:["HMG-CoA-Synthase","HMG-CoA-Reduktase","Squalen-Epoxidase","Acetyl-CoA-Carboxylase","Lanosterol-Synthase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die HMG-CoA-Reduktase katalysiert die NADPH-abhängige Reduktion von HMG-CoA zu Mevalonat – den geschwindigkeitsbestimmenden Schritt der Cholesterinsynthese.</p><p>Statine (z. B. Simvastatin, Atorvastatin) hemmen dieses Enzym kompetitiv und senken so die körpereigene Cholesterinsynthese, was kompensatorisch zu einer vermehrten Expression von LDL-Rezeptoren führt.</p>` },
+
+{ ref:"Lipoproteinstoffwechsel", question:"Welches Lipoprotein transportiert überschüssiges Cholesterin von peripheren Geweben zurück zur Leber („reverser Cholesterintransport“)?",
+  options:["Chylomikronen","VLDL","LDL","HDL","IDL"], correct:3,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (D).</p><p>HDL (High Density Lipoprotein) nimmt überschüssiges Cholesterin aus peripheren Zellen auf – u. a. über den ABCA1-Transporter – und verestert es mithilfe der LCAT (Lecithin-Cholesterin-Acyltransferase).</p><p>Das so gebundene Cholesterin wird zur Leber transportiert und dort ausgeschieden oder weiterverwertet. Deshalb wird HDL-Cholesterin umgangssprachlich als „gutes Cholesterin“ bezeichnet.</p>` },
+
+{ ref:"Lipoproteinstoffwechsel", question:"Welches Apolipoprotein ist der Ligand für den LDL-Rezeptor und vermittelt die rezeptorvermittelte Aufnahme von LDL-Partikeln in die Zelle?",
+  options:["ApoA-I","ApoB-100","ApoC-II","ApoE (allein, ohne ApoB)","ApoA-II"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>ApoB-100 sitzt auf der Oberfläche von LDL-Partikeln und bindet an den LDL-Rezeptor, wodurch die Partikel per rezeptorvermittelter Endozytose in die Zelle aufgenommen werden.</p><p>ApoC-II (C) ist Cofaktor der Lipoproteinlipase (wichtig für Chylomikronen/VLDL-Abbau), ApoA-I (A) ist Hauptbestandteil von HDL und Aktivator der LCAT.</p>` },
+
+// ===== Aminosäurestoffwechsel / Harnstoffzyklus =====
+{ ref:"Aminosäurestoffwechsel", question:"Welches Coenzym ist für Transaminierungsreaktionen (z. B. durch ALT, AST) essenziell?",
+  options:["Thiaminpyrophosphat","Pyridoxalphosphat (Vitamin B6)","Biotin","Tetrahydrofolsäure","Cobalamin (Vitamin B12)"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Pyridoxalphosphat, die aktive Form von Vitamin B6, ist die prosthetische Gruppe der Aminotransferasen (Transaminasen). Es nimmt vorübergehend die Aminogruppe der Aminosäure auf (als Pyridoxaminphosphat) und überträgt sie anschließend auf eine Ketosäure.</p><p>Dieses Prinzip ermöglicht z. B. den Abbau von Aminosäuren durch Umwandlung in Citratzyklus-Zwischenprodukte.</p>` },
+
+{ ref:"Harnstoffzyklus", question:"In welchem Zellkompartiment findet die Reaktion der Carbamoylphosphat-Synthetase I (erster Schritt des Harnstoffzyklus) statt?",
+  options:["Zytosol","Mitochondrienmatrix","Zellkern","endoplasmatisches Retikulum","Peroxisom"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die Carbamoylphosphat-Synthetase I (CPS I) sitzt in der Mitochondrienmatrix und kondensiert Ammoniak (NH₃), CO₂ (als HCO₃⁻) und 2 ATP zu Carbamoylphosphat.</p><p>Das unterscheidet sie von der CPS II, die im Zytosol lokalisiert ist und für die Pyrimidinsynthese verwendet wird. CPS I ist der erste und geschwindigkeitsbestimmende Schritt des Harnstoffzyklus.</p>` },
+
+{ ref:"Harnstoffzyklus", question:"Welches Molekül aktiviert allosterisch die Carbamoylphosphat-Synthetase I und ist damit der eigentliche Schrittmacher des Harnstoffzyklus?",
+  options:["Citrullin","N-Acetylglutamat","Ornithin","Arginin","Aspartat"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>N-Acetylglutamat wird aus Acetyl-CoA und Glutamat gebildet und ist ein essenzieller allosterischer Aktivator der CPS I.</p><p>Seine Konzentration steigt, wenn viel Glutamat anfällt – also wenn viele Aminosäuren abgebaut werden und entsprechend viel Stickstoff über den Harnstoffzyklus entsorgt werden muss. So passt sich die Harnstoffproduktion dem Aminosäureabbau an.</p>` },
+
+{ ref:"Harnstoffzyklus", question:"Welche Aminosäure wird im letzten Schritt des Harnstoffzyklus durch die Arginase gespalten, wobei Harnstoff und Ornithin entstehen?",
+  options:["Citrullin","Argininosuccinat","Arginin","Aspartat","Ornithin"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Die Arginase spaltet Arginin hydrolytisch in Harnstoff und Ornithin. Harnstoff wird über das Blut zur Niere transportiert und ausgeschieden, während Ornithin zurück in die Mitochondrien geschleust wird, um den Zyklus erneut zu durchlaufen.</p><p>Dieser letzte Schritt findet – wie die beiden vorherigen Schritte (Argininosuccinat-Synthetase, Argininosuccinase) – im Zytosol statt, während die ersten beiden Schritte des Zyklus in den Mitochondrien ablaufen.</p>` },
+
+{ ref:"Aminosäurestoffwechsel", question:"Welches Endprodukt entsteht bei Phenylketonurie (Mangel an Phenylalanin-Hydroxylase) durch alternative Verstoffwechselung von überschüssigem Phenylalanin?",
+  options:["Homogentisinsäure","Phenylpyruvat und weitere Phenylketone","Melanin","Fumarat und Acetacetat","Tyrosin, das normal weiterverstoffwechselt wird"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Bei Phenylketonurie (PKU) kann Phenylalanin wegen eines Defekts der Phenylalanin-Hydroxylase (oder ihres Cofaktors Tetrahydrobiopterin) nicht zu Tyrosin hydroxyliert werden.</p><p>Phenylalanin reichert sich an und wird stattdessen transaminiert bzw. decarboxyliert zu Phenylpyruvat, Phenylessigsäure und Phenyllactat. Diese Stoffe sind toxisch für das sich entwickelnde Gehirn und können unbehandelt zu geistiger Behinderung führen – deshalb das Neugeborenenscreening.</p>` },
+
+// ===== Nukleotidstoffwechsel =====
+{ ref:"Nukleotidstoffwechsel", question:"Welches Enzym katalysiert den geschwindigkeitsbestimmenden Schritt des Purinabbaus und ist Zielenzym des Gichtmedikaments Allopurinol?",
+  options:["Xanthinoxidase","Adenosindesaminase","HGPRT (Hypoxanthin-Guanin-Phosphoribosyltransferase)","PRPP-Synthetase","Ribonukleotid-Reduktase"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>Die Xanthinoxidase oxidiert Hypoxanthin zu Xanthin und Xanthin weiter zu Harnsäure – dem Endprodukt des Purinabbaus beim Menschen.</p><p>Allopurinol (bzw. sein aktiver Metabolit Oxypurinol) hemmt dieses Enzym, wodurch die Harnsäureproduktion sinkt. Das macht man sich bei Gicht bzw. Hyperurikämie zunutze, um Harnsäure-Ablagerungen (Gichttophi, Nierensteine) zu verhindern.</p>` },
+
+{ ref:"Nukleotidstoffwechsel", question:"Welcher Enzymdefekt liegt dem Lesch-Nyhan-Syndrom zugrunde?",
+  options:["Adenosindesaminase-Mangel","HGPRT-Mangel (Hypoxanthin-Guanin-Phosphoribosyltransferase)","Xanthinoxidase-Mangel","Glucose-6-Phosphat-Dehydrogenase-Mangel","Ornithin-Transcarbamylase-Mangel"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Beim Lesch-Nyhan-Syndrom (X-chromosomal-rezessiv vererbt) fehlt die HGPRT, die im Purin-Salvage-Pathway Hypoxanthin und Guanin zu den entsprechenden Nukleotiden recycelt.</p><p>Fehlt dieser "Recycling-Weg", werden vermehrt Purine über den Neusynthese-Weg gebildet und abgebaut, was zu stark erhöhten Harnsäurespiegeln führt (Gicht, Nierensteine) sowie zu neurologischen Symptomen wie Selbstverstümmelung und geistiger Behinderung.</p>` },
+
+{ ref:"Nukleotidstoffwechsel", question:"Welches Enzym reduziert Ribonukleotide zu Desoxyribonukleotiden und ist damit essenziell für die DNA-Synthese?",
+  options:["Thymidylat-Synthase","Ribonukleotid-Reduktase","DNA-Polymerase","Dihydrofolat-Reduktase","Adenylat-Kinase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Die Ribonukleotid-Reduktase entfernt die 2'-OH-Gruppe der Ribose in Nukleosiddiphosphaten und wandelt sie so in Desoxyribonukleotide um – die Bausteine der DNA.</p><p>Die dafür nötigen Reduktionsäquivalente liefert das Protein Thioredoxin. Da das Enzym zellzyklusabhängig reguliert wird (hohe Aktivität in der S-Phase), ist es auch ein Angriffspunkt einiger Chemotherapeutika (z. B. Hydroxyharnstoff).</p>` },
+
+// ===== Enzymkinetik =====
+{ ref:"Enzymkinetik", question:"Was beschreibt der Km-Wert (Michaelis-Menten-Konstante) eines Enzyms?",
+  options:["Die maximale Reaktionsgeschwindigkeit des Enzyms","Die Substratkonzentration, bei der die Reaktionsgeschwindigkeit die Hälfte von Vmax erreicht","Die Menge an Enzym, die pro Zeiteinheit Substrat umsetzt","Die Aktivierungsenergie der Reaktion","Das Gleichgewichtsverhältnis von Produkt zu Substrat"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Km ist ein Maß für die Affinität eines Enzyms zu seinem Substrat: Er gibt die Substratkonzentration an, bei der die Reaktionsgeschwindigkeit gerade die Hälfte der maximalen Geschwindigkeit (Vmax) erreicht.</p><p>Ein niedriger Km-Wert bedeutet eine hohe Affinität – das Enzym erreicht schon bei geringer Substratkonzentration eine hohe Umsatzrate.</p>` },
+
+{ ref:"Enzymkinetik", question:"Wie verändern sich Km und Vmax bei einer kompetitiven Hemmung im Vergleich zur ungehemmten Reaktion?",
+  options:["Km bleibt unverändert, Vmax sinkt","Km steigt (scheinbar), Vmax bleibt unverändert","Km sinkt, Vmax steigt","Km und Vmax bleiben beide unverändert","Km und Vmax sinken beide"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Kompetitive Inhibitoren konkurrieren mit dem Substrat um dieselbe Bindungsstelle im aktiven Zentrum. Durch eine ausreichend hohe Substratkonzentration lässt sich die Hemmung überwinden, sodass Vmax am Ende trotzdem erreicht wird.</p><p>Die scheinbare Affinität des Enzyms zum Substrat sinkt jedoch in Gegenwart des Inhibitors – im Diagramm äußert sich das als scheinbar erhöhter Km-Wert.</p>` },
+
+{ ref:"Enzymkinetik", question:"Welche Art der Enzymhemmung liegt vor, wenn der Inhibitor ausschließlich an den Enzym-Substrat-Komplex (ES) bindet, wobei sowohl Km als auch Vmax sinken?",
+  options:["Kompetitive Hemmung","Unkompetitive Hemmung","Gemischte (nicht-kompetitive) Hemmung","Allosterische Aktivierung","Irreversible Hemmung"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Bei der unkompetitiven Hemmung bindet der Inhibitor ausschließlich an den bereits gebildeten Enzym-Substrat-Komplex (ES), nicht an das freie Enzym.</p><p>Dadurch wird das Gleichgewicht in Richtung ES verschoben (die scheinbare Km sinkt), gleichzeitig steht aber weniger produktiver ES-Komplex für die Produktbildung zur Verfügung (Vmax sinkt ebenfalls). Im Lineweaver-Burk-Diagramm ergeben sich dadurch parallele Geraden.</p>` },
+
+// ===== Vitamine / Coenzyme =====
+{ ref:"Vitamine/Coenzyme", question:"Welches Vitamin ist Vorstufe von Coenzym A?",
+  options:["Pantothensäure (Vitamin B5)","Niacin (Vitamin B3)","Riboflavin (Vitamin B2)","Thiamin (Vitamin B1)","Biotin (Vitamin B7)"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>Pantothensäure ist Baustein von Coenzym A (CoA), das über seine Thiolgruppe energiereiche Thioester bildet (z. B. Acetyl-CoA, Succinyl-CoA) und dadurch als zentraler „Aktivierungs-Träger“ im Stoffwechsel fungiert.</p>` },
+
+{ ref:"Vitamine/Coenzyme", question:"Welches Vitamin ist Vorstufe von FAD und FMN?",
+  options:["Niacin","Riboflavin (Vitamin B2)","Pantothensäure","Pyridoxin","Folsäure"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Riboflavin (Vitamin B2) ist Grundbaustein von FAD (Flavin-Adenin-Dinukleotid) und FMN (Flavin-Mononukleotid) – zentralen Redox-Coenzymen, die z. B. bei der Succinat-Dehydrogenase, der Acyl-CoA-Dehydrogenase und in Komplex I/II der Atmungskette eine Rolle spielen.</p>` },
+
+{ ref:"Vitamine/Coenzyme", question:"Welches Vitamin ist Vorstufe von NAD⁺ und NADP⁺?",
+  options:["Niacin (Vitamin B3)","Riboflavin","Biotin","Cobalamin (Vitamin B12)","Ascorbinsäure (Vitamin C)"], correct:0,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (A).</p><p>Niacin (Nicotinsäure/Nicotinamid, Vitamin B3) ist Grundbaustein von NAD⁺ und NADP⁺ – den wichtigsten Redox-Coenzymen des Stoffwechsels. NAD⁺ wirkt vor allem im katabolen (energieliefernden), NADP⁺/NADPH im anabolen (aufbauenden) Stoffwechsel.</p>` },
+
+{ ref:"Vitamine/Coenzyme", question:"Welches Coenzym ist essenziell für Carboxylierungsreaktionen wie die der Pyruvat-Carboxylase und der Acetyl-CoA-Carboxylase?",
+  options:["Thiaminpyrophosphat","Biotin (Vitamin B7/H)","Liponsäure","Pyridoxalphosphat","Tetrahydrofolsäure"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Biotin ist über eine Amidbindung (an Lysin) kovalent mit Carboxylasen verknüpft und überträgt aktivierte CO₂-Gruppen (als Carboxybiotin) unter ATP-Verbrauch auf das jeweilige Substrat.</p><p>Beispiele sind die Pyruvat-Carboxylase (Gluconeogenese) und die Acetyl-CoA-Carboxylase (erster Schritt der Fettsäuresynthese).</p>` },
+
+// ===== Hormonelle Regulation =====
+{ ref:"Hormonelle Regulation", question:"Welches Enzym wird durch Insulin über Dephosphorylierung aktiviert und fördert den Glykogenaufbau?",
+  options:["Glykogen-Phosphorylase","Glykogen-Synthase","Phosphofructokinase-2 (Leber)","Hormonsensitive Lipase","Proteinkinase A"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Insulin aktiviert die Proteinphosphatase 1, die u. a. die Glykogen-Synthase dephosphoryliert und dadurch aktiviert.</p><p>Das ist genau gegensätzlich zur Glykogen-Phosphorylase, die im dephosphorylierten Zustand inaktiv ist – Insulin fördert also gleichzeitig den Glykogenaufbau und hemmt den Glykogenabbau.</p>` },
+
+{ ref:"Hormonelle Regulation", question:"Welches Hormonpaar aktiviert die hormonsensitive Lipase im Fettgewebe und fördert damit die Lipolyse?",
+  options:["Insulin und Somatostatin","Adrenalin und Glucagon (über cAMP/PKA)","Aldosteron und Cortisol","Calcitonin und Parathormon","Östrogen und Progesteron"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Adrenalin und Glucagon binden an Gs-Protein-gekoppelte Rezeptoren, aktivieren die Adenylatcyclase und erhöhen so den cAMP-Spiegel. Die dadurch aktivierte Proteinkinase A phosphoryliert und aktiviert die hormonsensitive Lipase (HSL), die Triglyceride zu freien Fettsäuren und Glycerin spaltet.</p><p>Insulin wirkt dem entgegen (antilipolytisch) und hemmt die HSL.</p>` },
+
+{ ref:"Hormonelle Regulation", question:"Über welchen Mechanismus vermittelt Insulin seine Wirkung am Insulinrezeptor?",
+  options:["Über den second messenger cAMP","Über IP₃ und Diacylglycerin (DAG)","Über eine Tyrosinkinase-Kaskade (u. a. IRS-Proteine, PI3-Kinase/Akt)","Über cGMP","Ausschließlich über Calciumionen"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Der Insulinrezeptor ist selbst eine Rezeptor-Tyrosinkinase. Nach Bindung von Insulin autophosphoryliert sich der Rezeptor und phosphoryliert Insulinrezeptorsubstrate (IRS), die eine Signalkaskade auslösen – u. a. über die PI3-Kinase und Akt.</p><p>Diese Kaskade führt z. B. zur Translokation von GLUT4-Transportern an die Zellmembran und zur Aktivierung der Glykogensynthese. Das unterscheidet sich grundlegend von G-Protein-gekoppelten Rezeptoren wie denen für Glucagon oder Adrenalin, die über cAMP wirken.</p>` },
+
+// ===== Molekularbiologie =====
+{ ref:"Molekularbiologie", question:"Welches Enzym entwindet die DNA-Doppelhelix an der Replikationsgabel unter ATP-Verbrauch?",
+  options:["DNA-Polymerase","Helicase","Primase","Topoisomerase","DNA-Ligase"], correct:1,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (B).</p><p>Helicasen trennen unter ATP-Verbrauch die Wasserstoffbrücken zwischen den beiden DNA-Strängen an der Replikationsgabel und entwinden so die Doppelhelix.</p><p>Topoisomerasen (D) lösen dagegen die durch das Entwinden entstehende Überspiralisierung (Supercoiling) vor der Replikationsgabel, ohne selbst die Basenpaarung zu trennen.</p>` },
+
+{ ref:"Molekularbiologie", question:"Welches Enzym verknüpft die Okazaki-Fragmente auf dem Folgestrang (lagging strand) der DNA-Replikation kovalent miteinander?",
+  options:["DNA-Polymerase III","Primase","DNA-Ligase","RNase H","Topoisomerase"], correct:2,
+  explanation:`<p class="answer-line">Die gesuchte Antwort ist (C).</p><p>Nachdem RNase H bzw. DNA-Polymerase I die RNA-Primer der Okazaki-Fragmente entfernt und durch DNA ersetzt haben, bleiben Einzelstrangbrüche (Nicks) zwischen den Fragmenten übrig.</p><p>Die DNA-Ligase schließt diese Lücken, indem sie unter ATP- bzw. NAD⁺-Verbrauch eine Phosphodiesterbindung zwischen den freien Enden knüpft.</p>` }
 ];
 
 let current = 0;
 let selected = new Array(questions.length).fill(null);
 
 const navbar = document.getElementById('navbar');
+const jumpgrid = document.getElementById('jumpgrid');
 const questionBody = document.getElementById('questionBody');
 const commentBody = document.getElementById('commentBody');
 const examInfo = document.getElementById('examInfo');
 const questionCounter = document.getElementById('questionCounter');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
+const letters = ['A','B','C','D','E'];
 
-function renderDiagram(q) {
-  if (!q.diagramType) return '';
-  if (q.diagramType === 'rxn') {
-    const d = q.diagram;
-    return `<div class="diagram"><div class="rxn-row">
-      <div class="struct-col">
-        <span class="line">${d.left[0]}</span>
-        <span class="struct-label">${d.leftLabel}</span>
-      </div>
-      <div class="rxn-arrow-wrap">
-        <span>${d.above||''}</span>
-        <span class="rxn-arrow">&#10230;</span>
-        <span>${d.enzyme}</span>
-        <span>${d.below||''}</span>
-      </div>
-      <div class="struct-col">
-        <span class="line">${d.right[0]}</span>
-        <span class="struct-label">${d.rightLabel}</span>
-      </div>
-    </div></div>`;
-  }
-  if (q.diagramType === 'structs') {
-    return `<div class="diagram"><div class="rxn-row" style="min-width:0; gap:22px;">
-      ${q.diagram.map(s => `
-        <div class="struct-col">
-          ${s.lines.map(l => `<span class="line">${l}</span>`).join('')}
-          <span class="struct-label">(${s.num}) ${s.name}</span>
-        </div>
-      `).join('')}
-    </div></div>`;
-  }
-  if (q.diagramType === 'cycle') {
-    return `<div class="diagram"><div class="cycle-flow">
-      ${q.diagram.map(s => `
-        <div class="cycle-step">
-          <div class="cycle-node">${s.from}</div>
-          <div class="cycle-arrow">&#8594;</div>
-          <div class="cycle-node">${s.to}</div>
-          <div>
-            <div class="cycle-enz">(${s.label}) ${s.enz}</div>
-            ${s.sub ? `<div class="cycle-sub">${s.sub}</div>` : ''}
-          </div>
-        </div>
-      `).join('')}
-      <div class="cycle-sub" style="margin-top:4px;">(Kreislauf: das letzte Malat wird wieder zu Oxalacetat, Schritt A schließt den Zyklus.)</div>
-    </div></div>`;
-  }
-  if (q.diagramType === 'list') {
-    return `<div class="diagram"><div style="font-size:14px; line-height:1.8;">
-      ${q.diagram.map(l => `<div>${l}</div>`).join('')}
-    </div></div>`;
-  }
-  return '';
+function renderJumpgrid() {
+  jumpgrid.innerHTML = '';
+  questions.forEach((q, i) => {
+    const el = document.createElement('div');
+    el.className = 'jump-item' + (selected[i] !== null ? ' answered' : '') + (i === current ? ' current' : '');
+    el.textContent = i + 1;
+    el.title = q.ref;
+    el.onclick = () => goTo(i);
+    jumpgrid.appendChild(el);
+  });
 }
 
 function renderQuestion() {
   const q = questions[current];
-  examInfo.textContent = q.exam;
+  examInfo.textContent = 'Biochemie · ' + q.ref;
   questionCounter.textContent = `${current+1}/${questions.length}`;
 
-  // navbar
   navbar.innerHTML = '';
   const prevArrow = document.createElement('button');
   prevArrow.className = 'nav-arrow';
@@ -634,7 +382,6 @@ function renderQuestion() {
   prevArrow.onclick = () => goTo(current-1);
   navbar.appendChild(prevArrow);
 
-  const letters = ['A','B','C','D','E'];
   letters.forEach((L, i) => {
     const btn = document.createElement('button');
     btn.className = 'letter-btn';
@@ -662,9 +409,9 @@ function renderQuestion() {
   meter.textContent = `${answeredCount}/${questions.length} beantwortet`;
   navbar.appendChild(meter);
 
-  // question body
+  renderJumpgrid();
+
   let html = `<div class="question-text">${q.question}</div>`;
-  html += renderDiagram(q);
   html += `<div class="options">`;
   q.options.forEach((opt, i) => {
     let cls = 'option';
@@ -680,14 +427,13 @@ function renderQuestion() {
     </div>`;
   });
   html += `</div>`;
-  html += `<div class="footnote">${q.ref}</div>`;
+  html += `<div class="footnote">Thema: ${q.ref} · Übungsfrage ${current+1} von ${questions.length}</div>`;
   questionBody.innerHTML = html;
 
   questionBody.querySelectorAll('.option').forEach(el => {
     el.addEventListener('click', () => selectOption(parseInt(el.dataset.idx)));
   });
 
-  // comment
   if (selected[current] !== null) {
     commentBody.innerHTML = q.explanation;
   } else {
@@ -710,15 +456,10 @@ function goTo(i) {
   renderQuestion();
 }
 
-prevBtn.onclick = () => {
-  if (current > 0) goTo(current - 1);
-};
+prevBtn.onclick = () => { if (current > 0) goTo(current - 1); };
 nextBtn.onclick = () => {
-  if (current < questions.length - 1) {
-    goTo(current + 1);
-  } else {
-    showResults();
-  }
+  if (current < questions.length - 1) goTo(current + 1);
+  else showResults();
 };
 
 function showResults() {
@@ -726,13 +467,12 @@ function showResults() {
   const panel = document.getElementById('resultsPanel');
   panel.style.display = 'block';
   const score = selected.reduce((acc, s, i) => acc + (s === questions[i].correct ? 1 : 0), 0);
-  const letters = ['A','B','C','D','E'];
   let rows = questions.map((q, i) => {
     const s = selected[i];
     const ok = s === q.correct;
     return `<tr>
       <td>${i+1}</td>
-      <td>${q.question.replace(/<[^>]+>/g,'').slice(0,60)}...</td>
+      <td>${q.ref}</td>
       <td>${s === null ? '–' : letters[s]}</td>
       <td>${letters[q.correct]}</td>
       <td class="${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'Richtig' : 'Falsch'}</td>
@@ -743,7 +483,7 @@ function showResults() {
     <div class="score">${score} / ${questions.length}</div>
     <div style="color:#888; font-size:13px;">richtig beantwortet</div>
     <table>
-      <tr><th>#</th><th>Frage</th><th>Deine Antwort</th><th>Richtig</th><th>Status</th></tr>
+      <tr><th>#</th><th>Thema</th><th>Deine Antwort</th><th>Richtig</th><th>Status</th></tr>
       ${rows}
     </table>
     <div style="margin-top:24px;">
